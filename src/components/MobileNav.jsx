@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Map, Calendar, Settings as SettingsIcon } from 'lucide-react';
+import { Home, Map, Calendar, NotebookPen, Settings as SettingsIcon } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export default function MobileNav() {
@@ -10,6 +10,7 @@ export default function MobileNav() {
   const isHome = location.pathname === '/';
   const isRoadmap = location.pathname.startsWith('/roadmap');
   const isToday = location.pathname === '/today';
+  const isNotes = location.pathname.startsWith('/notes');
   const isSettings = location.pathname === '/settings';
 
   return (
@@ -45,6 +46,15 @@ export default function MobileNav() {
             {dueReviews.length}
           </span>
         )}
+      </Link>
+
+      <Link 
+        to="/notes" 
+        className={`mobile-bottom-item ${isNotes ? 'active' : ''}`}
+        aria-label="Notes"
+      >
+        <NotebookPen size={18} />
+        <span className="mobile-bottom-label">Notes</span>
       </Link>
 
       <Link 

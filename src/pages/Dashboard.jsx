@@ -8,7 +8,8 @@ import {
   ArrowRight, 
   ExternalLink,
   ChevronRight,
-  BookOpen
+  BookOpen,
+  NotebookPen
 } from 'lucide-react';
 import ActivityCard from '../components/ActivityCard';
 import NeedsAttentionCard from '../components/NeedsAttentionCard';
@@ -24,7 +25,8 @@ export default function Dashboard({ onOpenAuth }) {
     streak, 
     todaySolvedCount, 
     getNextUp, 
-    dueReviews 
+    dueReviews,
+    topicNotes
   } = useApp();
 
   const navigate = useNavigate();
@@ -100,11 +102,21 @@ export default function Dashboard({ onOpenAuth }) {
           </p>
         </div>
 
-        {!user && (
-          <button onClick={onOpenAuth} className="btn-primary desktop-only-btn">
-            Sign In / Create Account
-          </button>
-        )}
+        <div className="home-greeting-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <Link to="/notes" className="btn-secondary home-notes-btn">
+            <NotebookPen size={16} />
+            <span>Notes</span>
+            {topicNotes.length > 0 && (
+              <span className="home-notes-count">{topicNotes.length}</span>
+            )}
+          </Link>
+
+          {!user && (
+            <button onClick={onOpenAuth} className="btn-primary desktop-only-btn">
+              Sign In / Create Account
+            </button>
+          )}
+        </div>
       </div>
 
       {/* TOP GRID: Next Up + Overall Ring + Interview Plan / Company Prep */}

@@ -18,7 +18,8 @@ import {
   ChevronRight,
   LogIn,
   X,
-  BarChart2
+  BarChart2,
+  NotebookPen
 } from 'lucide-react';
 
 export default function Navbar({ onOpenAuth }) {
@@ -459,6 +460,10 @@ export default function Navbar({ onOpenAuth }) {
                 {dueReviews.length}
               </span>
             )}
+          </Link>
+          <Link to="/notes" className={`nav-pill ${location.pathname.startsWith('/notes') ? 'active' : ''}`}>
+            <NotebookPen size={16} />
+            <span>Notes</span>
           </Link>
           <Link to="/settings" className={`nav-pill ${location.pathname === '/settings' ? 'active' : ''}`}>
             <SettingsIcon size={16} />

@@ -1195,7 +1195,9 @@ h1, h2, h3, [id] {
     color: var(--text-muted);
     font-size: 11px;
     font-weight: 700;
-    padding: 6px 14px;
+    padding: 6px 6px;
+    flex: 1;
+    min-width: 0;
     border-radius: var(--radius-pill);
     min-height: 48px;
     transition: all 150ms ease;
@@ -1210,7 +1212,7 @@ h1, h2, h3, [id] {
   .mobile-bottom-badge {
     position: absolute;
     top: 4px;
-    right: 14px;
+    right: 8px;
     background: var(--revisit-color);
     color: #FFFFFF;
     font-size: 10px;
@@ -2720,6 +2722,235 @@ h1, h2, h3, [id] {
     margin-bottom: 16px;
     max-width: 420px;
     box-sizing: border-box;
+  }
+}
+
+/* =============================================================================
+   TABLET TOPBAR FIT (768px to 1080px for 5 nav pills)
+   ============================================================================= */
+@media (min-width: 768px) and (max-width: 1080px) {
+  .topbar-wrapper {
+    padding: 0 0.75rem;
+  }
+
+  .topbar-pill {
+    padding: 0 0.75rem;
+    gap: 0.45rem;
+  }
+
+  .nav-pill-group {
+    gap: 0.2rem;
+    padding: 3px;
+  }
+
+  .nav-pill {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.8rem;
+    gap: 0.3rem;
+  }
+
+  .streak-chip-text {
+    display: none;
+  }
+
+  .streak-chip-short {
+    display: inline;
+  }
+}
+
+/* =============================================================================
+   HOME NOTES TRIGGER & NOTES PAGE (/notes)
+   ============================================================================= */
+.home-notes-btn {
+  padding: 0.55rem 1.05rem;
+  font-size: 0.88rem;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.home-notes-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.notes-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.notes-sidebar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  min-width: 0;
+  max-height: 680px;
+}
+
+.notes-editor-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  min-width: 0;
+  min-height: 540px;
+}
+
+.notes-topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.notes-topic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-surface);
+  color: var(--text-color);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all 150ms ease;
+}
+
+.notes-topic-chip:hover {
+  background: var(--glass-strong);
+}
+
+.notes-topic-chip.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.notes-topic-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+.notes-list-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding-right: 2px;
+  flex: 1;
+}
+
+.notes-list-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-surface);
+  color: var(--text-color);
+  width: 100%;
+  text-align: left;
+  transition: all 150ms ease;
+}
+
+.notes-list-item:hover {
+  background: var(--glass-strong);
+  transform: translateY(-1px);
+}
+
+.notes-list-item.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.notes-suggestion-pill {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-surface);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all 150ms ease;
+}
+
+.notes-suggestion-pill:hover {
+  background: var(--glass-strong);
+  color: var(--text-color);
+}
+
+.notes-suggestion-pill.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.notes-inline-topic-input {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-surface);
+  color: var(--text-color);
+  font-size: 0.82rem;
+  font-weight: 700;
+  min-width: 120px;
+  max-width: 240px;
+}
+
+.notes-inline-topic-input:focus {
+  border-color: var(--accent);
+}
+
+.notes-title-input {
+  width: 100%;
+  height: 48px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0 16px;
+}
+
+.notes-body-textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 320px;
+  resize: vertical;
+  padding: 14px 16px;
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 899.98px) {
+  .notes-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .notes-sidebar-card {
+    max-height: 360px;
+  }
+
+  .notes-editor-card {
+    min-height: 420px;
+    padding: 18px;
+  }
+
+  .notes-body-textarea {
+    min-height: 240px;
   }
 }
 

@@ -83,6 +83,31 @@ export function AppProvider({ children }) {
     }
   });
 
+  // Topic Notes (User-scoped / Guest-persisted in localStorage)
+  const notesStorageKey = useMemo(() => {
+    return `chainline_topic_notes_${user?.username ? user.username.toLowerCase() : 'guest'}`;
+  }, [user?.username]);
+
+  const [topicNotes, setTopicNotes] = useState(() => {
+    try {
+      const initialKey = `chainline_topic_notes_${user?.username ? user.username.toLowerCase() : 'guest'}`;
+      const saved = localStorage.getItem(initialKey);
+      return saved ? JSON.parse(saved) : [];
+    } catch (_) {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(notesStorageKey);
+      const parsed = saved ? JSON.parse(saved) : [];
+      setTopicNotes(Array.isArray(parsed) ? parsed : []);
+    } catch (_) {
+      setTopicNotes([]);
+    }
+  }, [notesStorageKey]);
+
   // Load static questions, chapters and companies
   useEffect(() => {
     async function loadStaticData() {
@@ -643,6 +668,66 @@ export function AppProvider({ children }) {
     await updateInterviewPlan(null, null);
   }, [updateInterviewPlan]);
 
+  // Topic Notes CRUD
+  const createTopicNote = useCallback(({ topic, title, content = '' }) => {
+    const cleanTopic = (topic || '').trim();
+    const cleanTitle = (title || '').trim();
+    if (!cleanTopic || !cleanTitle) return null;
+
+    const now = new Date().toISOString();
+    const newNote = {
+      id: typeof crypto !== 'undefined' && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `note-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      topic: cleanTopic,
+      title: cleanTitle,
+      content: content || '',
+      createdAt: now,
+      updatedAt: now
+    };
+
+    setTopicNotes(prev => {
+      const next = [newNote, ...prev];
+      try {
+        localStorage.setItem(notesStorageKey, JSON.stringify(next));
+      } catch (_) { }
+      return next;
+    });
+
+    return newNote;
+  }, [notesStorageKey]);
+
+  const updateTopicNote = useCallback((id, updates) => {
+    if (!id) return;
+    setTopicNotes(prev => {
+      const next = prev.map(note => {
+        if (note.id !== id) return note;
+        return {
+          ...note,
+          topic: updates.topic !== undefined ? updates.topic.trim() || note.topic : note.topic,
+          title: updates.title !== undefined ? updates.title.trim() || note.title : note.title,
+          content: updates.content !== undefined ? updates.content : note.content,
+          updatedAt: new Date().toISOString()
+        };
+      });
+      try {
+        localStorage.setItem(notesStorageKey, JSON.stringify(next));
+      } catch (_) { }
+      return next;
+    });
+  }, [notesStorageKey]);
+
+  const deleteTopicNote = useCallback((id) => {
+    if (!id) return;
+    setTopicNotes(prev => {
+      const next = prev.filter(note => note.id !== id);
+      try {
+        localStorage.setItem(notesStorageKey, JSON.stringify(next));
+      } catch (_) { }
+      return next;
+    });
+  }, [notesStorageKey]);
+
   // Export & Import progress
   const exportData = () => {
     const data = {
@@ -659,6 +744,7 @@ export function AppProvider({ children }) {
       activity,
       stats: Object.entries(statsMap).map(([seq, s]) => ({ question_seq: Number(seq), ...s })),
       interview: interviewPlan,
+      topicNotes,
       exported_at: new Date().toISOString()
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -704,6 +790,12 @@ export function AppProvider({ children }) {
           company: parsed.interview.company || null
         });
       }
+      if (parsed.topicNotes && Array.isArray(parsed.topicNotes)) {
+        setTopicNotes(parsed.topicNotes);
+        try {
+          localStorage.setItem(notesStorageKey, JSON.stringify(parsed.topicNotes));
+        } catch (_) { }
+      }
       showToast('Progress imported successfully', 'info');
     } catch (e) {
       showToast('Failed to import JSON: invalid format', 'error');
@@ -734,6 +826,10 @@ export function AppProvider({ children }) {
     saveQuestionStats,
     updateInterviewPlan,
     clearInterviewPlan,
+    topicNotes,
+    createTopicNote,
+    updateTopicNote,
+    deleteTopicNote,
     toast,
     showToast,
     login,
