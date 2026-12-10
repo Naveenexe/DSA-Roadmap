@@ -208,7 +208,7 @@ Right now, our system architecture is a **single Spring Boot server + one MySQL 
 
 ### Mistake 3: "More Tomcat threads always means faster responses."
 - **Wrong idea:** Raising `server.tomcat.threads.max` from `200` to `2000` makes a slow endpoint 10x faster.
-- **Correct idea:** If HikariCP only holds `10` MySQL connections, 2,000 Tomcat threads simply pile up waiting in memory for those 10 database connections, increasing memory use and context switching.
+- **Correct idea:** If HikariCP only holds `10` MySQL connections, 2,000 Tomcat threads just pile up waiting in memory for those 10 database connections, increasing memory use and context switching.
 
 ## Interview tip
 
@@ -254,7 +254,7 @@ Tomcat listens on port `8080`, manages worker threads (`200` max by default), pa
 Your `@RestController` returns a DTO, and **Jackson** serializes it into JSON wrapped in an HTTP `200 OK` response.
 
 ### Why does raising Tomcat threads alone not fix a slow database?
-With HikariCP defaulting to `10` connections, extra Tomcat threads simply wait in RAM for a free database connection without raising MySQL throughput.
+With HikariCP defaulting to `10` connections, extra Tomcat threads just wait in RAM for a free database connection without raising MySQL throughput.
 
 ## Next
 

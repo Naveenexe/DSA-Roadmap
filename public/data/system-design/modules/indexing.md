@@ -203,7 +203,7 @@ The **Clustered Index** (the primary key `id`) stores the actual row columns rig
 Because the B+Tree stores raw `created_at` timestamps, not precomputed `YEAR(...)` outputs—MySQL would have to compute `YEAR(...)` on every single row. Rewriting it as a range (`created_at >= '2026-01-01' AND created_at < '2027-01-01'`) lets MySQL use the B+Tree directly.
 
 ### Why should you verify slow queries with `EXPLAIN` before jumping to Database Sharding?
-Sharding introduces massive operational complexity, breaks cross-shard joins, and complicates transactions. Often a slow query on 10–50 million rows is simply missing a single composite index that fixes latency from seconds down to 1 ms on one server.
+Sharding introduces massive operational complexity, breaks cross-shard joins, and complicates transactions. Often a slow query on 10–50 million rows is just missing a single composite index that fixes latency from seconds down to 1 ms on one server.
 
 ## Next
 

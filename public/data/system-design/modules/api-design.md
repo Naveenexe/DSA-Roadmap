@@ -88,7 +88,7 @@ Imagine a user taps **"Pay ₹500"** while riding a train with unstable mobile s
 3. The train enters a tunnel—the **response packet drops** before reaching the phone!
 4. The app sees a network timeout and assumes the request failed, so the user (or app retry logic) sends the exact same `POST /payments` again.
 
-If `POST /payments` simply runs `INSERT` again, the customer gets **charged ₹1,000 instead of ₹500**!
+If `POST /payments` blindly runs `INSERT` again, the customer gets **charged ₹1,000 instead of ₹500**!
 
 An operation is **idempotent** if sending the exact same request 1 time or 5 times leaves the system in the **same state** as sending it once:
 - `GET`, `PUT`, and `DELETE` are naturally idempotent by design (`DELETE /orders/99` twice still leaves order 99 deleted).

@@ -179,7 +179,7 @@ Any destructive mistake on the Primary—such as running `DELETE FROM users` wit
 ### What is Replication Lag, and what user bug does it cause?
 **Replication lag** is the millisecond-to-second delay between Primary committing a write and a Replica applying it. If a user updates their profile and immediately refreshes against a lagging replica, they see old data (**Read-Your-Writes** violation).
 
-### If Primary handles 1,000 queries/sec, why don't 1 Primary + 3 Replicas simply provide 4,000 read queries/sec?
+### If Primary handles 1,000 queries/sec, why don't 1 Primary + 3 Replicas always provide 4,000 read queries/sec?
 Because the Primary still spends CPU/I/O executing writes and shipping `binlog` streams to replicas, every replica also spends I/O replaying those writes, and you must reserve spare capacity across replicas in case one dies during failover.
 
 ### Does adding more Read Replicas solve a write bottleneck (e.g., 10,000 `INSERT`s/sec)?

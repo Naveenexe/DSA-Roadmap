@@ -82,7 +82,7 @@ flowchart TD
 ```
 
 Walk through the two huge benefits of **Virtual Nodes**:
-1. **Even load distribution:** With 150 points per server interleaved randomly around the ring, every physical node owns ~`33%` of keys within a tight margin—and if `Server A` has twice as much RAM/CPU, you simply give `Server A` `300` vnodes and `Server B` `150` vnodes!
+1. **Even load distribution:** With 150 points per server interleaved randomly around the ring, every physical node owns ~`33%` of keys within a tight margin—and if `Server A` has twice as much RAM/CPU, you give `Server A` `300` vnodes and `Server B` `150` vnodes!
 2. **Smooth crash recovery:** When `Server B` fails, its `150` tiny key slices scatter across *both* `Server A` and `Server C` (and every surviving node in a 20-node cluster) rather than crushing one neighbor!
 
 ## Spring Boot connection
