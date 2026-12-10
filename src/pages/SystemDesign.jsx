@@ -4,7 +4,11 @@ import { Layers, List, ArrowLeft, ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import TopicSidebar from '../components/system-design/TopicSidebar';
 import ModuleReader from '../components/system-design/ModuleReader';
-import { fetchSystemDesignIndex, loadSdReadSet } from '../components/system-design/sdStorage';
+import {
+  fetchSystemDesignIndex,
+  loadSdReadSet,
+  saveSdReadSet
+} from '../components/system-design/sdStorage';
 import '../system-design.css';
 
 export default function SystemDesign() {
@@ -82,6 +86,36 @@ export default function SystemDesign() {
     return found;
   }, [slug, moduleBySlug]);
 
+  const { prevModule, nextModule } = useMemo(() => {
+    if (!activeModule) return { prevModule: null, nextModule: null };
+    const idx = readyModules.findIndex((m) => m.slug === activeModule.slug);
+    return {
+      prevModule: idx > 0 ? readyModules[idx - 1] : null,
+      nextModule: idx >= 0 && idx < readyModules.length - 1 ? readyModules[idx + 1] : null
+    };
+  }, [activeModule, readyModules]);
+
+  const handleToggleRead = (targetSlug) => {
+    if (!targetSlug) return;
+    setReadSlugs((prev) => {
+      const next = new Set(prev);
+      if (next.has(targetSlug)) {
+        next.delete(targetSlug);
+      } else {
+        next.add(targetSlug);
+      }
+      saveSdReadSet(user, next);
+      return next;
+    });
+  };
+
+  // Scroll to top smoothly when navigating between modules
+  useEffect(() => {
+    if (slug) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [slug]);
+
   const firstReadyModule = readyModules[0] || null;
   const totalReady = readyModules.length;
   const readCount = readyModules.filter((m) => readSlugs.has(m.slug)).length;
@@ -156,7 +190,13 @@ export default function SystemDesign() {
               <p>{loadError}</p>
             </div>
           ) : activeModule ? (
-            <ModuleReader module={activeModule} />
+            <ModuleReader
+              module={activeModule}
+              isRead={readSlugs.has(activeModule.slug)}
+              onToggleRead={() => handleToggleRead(activeModule.slug)}
+              prevModule={prevModule}
+              nextModule={nextModule}
+            />
           ) : (
             <div className="sd-overview-pane">
               <div className="sd-overview-badge">

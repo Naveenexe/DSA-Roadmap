@@ -24,6 +24,40 @@ export function loadSdReadSet(user) {
   }
 }
 
+export function saveSdReadSet(user, readSet) {
+  try {
+    localStorage.setItem(getSdReadStorageKey(user), JSON.stringify(Array.from(readSet)));
+  } catch (err) {
+    console.error('Failed to save System Design read state:', err);
+  }
+}
+
+export function loadSdNotesMap(user) {
+  try {
+    const raw = localStorage.getItem(getSdNotesStorageKey(user));
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+export function saveSdModuleNote(user, slug, content) {
+  if (!slug) return;
+  try {
+    const key = getSdNotesStorageKey(user);
+    const map = loadSdNotesMap(user);
+    if (content && content.length > 0) {
+      map[slug] = content;
+    } else {
+      delete map[slug];
+    }
+    localStorage.setItem(key, JSON.stringify(map));
+  } catch (err) {
+    console.error('Failed to save System Design module note:', err);
+  }
+}
+
 export async function fetchSystemDesignIndex() {
   if (!indexCachePromise) {
     indexCachePromise = fetch('/data/system-design/index.json')

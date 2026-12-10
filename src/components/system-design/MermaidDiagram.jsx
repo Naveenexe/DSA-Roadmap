@@ -15,8 +15,28 @@ function getMermaid() {
 }
 
 function getThemeConfig(theme) {
+  const sharedLayout = {
+    flowchart: {
+      useMaxWidth: false,
+      nodeSpacing: 28,
+      rankSpacing: 34,
+      padding: 10,
+      htmlLabels: true
+    },
+    sequence: {
+      useMaxWidth: false,
+      actorMargin: 48,
+      boxMargin: 8,
+      messageMargin: 34
+    },
+    state: {
+      useMaxWidth: false
+    }
+  };
+
   if (theme === 'dark') {
     return {
+      ...sharedLayout,
       startOnLoad: false,
       securityLevel: 'strict',
       suppressErrorRendering: true,
@@ -61,6 +81,7 @@ function getThemeConfig(theme) {
 
   if (theme === 'evening') {
     return {
+      ...sharedLayout,
       startOnLoad: false,
       securityLevel: 'strict',
       suppressErrorRendering: true,
@@ -105,6 +126,7 @@ function getThemeConfig(theme) {
 
   // Light (Daylight) mode
   return {
+    ...sharedLayout,
     startOnLoad: false,
     securityLevel: 'strict',
     suppressErrorRendering: true,
@@ -151,6 +173,7 @@ export default function MermaidDiagram({ code }) {
   const { theme } = useApp();
   const uid = useId().replace(/:/g, '');
   const [svgHtml, setSvgHtml] = useState('');
+  const [svgDims, setSvgDims] = useState(null);
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
   const [enlarged, setEnlarged] = useState(false);
 
@@ -167,8 +190,17 @@ export default function MermaidDiagram({ code }) {
         await mermaid.parse(code);
         const result = await mermaid.render(renderId, code);
         if (!cancelled) {
-          setSvgHtml(result?.svg || '');
-          setStatus(result?.svg ? 'ready' : 'error');
+          const rawSvg = result?.svg || '';
+          let dims = null;
+          const vbMatch = /viewBox="[^"]*?\s+([\d.]+)\s+([\d.]+)"/i.exec(rawSvg);
+          if (vbMatch) {
+            const vbW = Math.ceil(parseFloat(vbMatch[1]));
+            const vbH = Math.ceil(parseFloat(vbMatch[2]));
+            if (vbW > 0 && vbH > 0) dims = { vbW, vbH };
+          }
+          setSvgDims(dims);
+          setSvgHtml(rawSvg);
+          setStatus(rawSvg ? 'ready' : 'error');
         }
       } catch (err) {
         console.error('Diagram render failed:', err);
@@ -232,6 +264,13 @@ export default function MermaidDiagram({ code }) {
     );
   }
 
+  const frameStyle = svgDims
+    ? {
+        '--sd-vb-w': `${svgDims.vbW}px`,
+        '--sd-min-w': `${Math.round(svgDims.vbW * 0.78)}px`
+      }
+    : undefined;
+
   return (
     <>
       <div className="sd-diagram-card">
@@ -243,6 +282,7 @@ export default function MermaidDiagram({ code }) {
         >
           <div
             className="sd-diagram-frame"
+            style={frameStyle}
             dangerouslySetInnerHTML={{ __html: svgHtml }}
           />
           <span className="sd-diagram-zoom-hint">
@@ -281,6 +321,7 @@ export default function MermaidDiagram({ code }) {
               </div>
               <div
                 className="sd-diagram-modal-body"
+                style={frameStyle}
                 dangerouslySetInnerHTML={{ __html: svgHtml }}
               />
             </div>
