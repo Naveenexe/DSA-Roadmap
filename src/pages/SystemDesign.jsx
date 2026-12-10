@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { Layers, List, ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
+import { Layers, List, ArrowLeft, ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import TopicSidebar from '../components/system-design/TopicSidebar';
+import ModuleReader from '../components/system-design/ModuleReader';
 import { fetchSystemDesignIndex, loadSdReadSet } from '../components/system-design/sdStorage';
 import '../system-design.css';
 
@@ -155,19 +156,7 @@ export default function SystemDesign() {
               <p>{loadError}</p>
             </div>
           ) : activeModule ? (
-            <div className="sd-module-placeholder">
-              <span className="sd-stage-badge">{activeModule.stageTitle}</span>
-              <h2 className="sd-module-heading">{activeModule.title}</h2>
-              <p className="sd-module-slug-meta">
-                Module slug: <code>{activeModule.slug}</code>
-              </p>
-              <div className="glass-inner-block sd-m1-notice">
-                <BookOpen size={18} />
-                <div>
-                  <strong>Topic shell ready.</strong> Full Markdown lesson rendering, Mermaid architecture diagrams, Quick Check, and personal module notes will be enabled in Milestone 2 &amp; 3.
-                </div>
-              </div>
-            </div>
+            <ModuleReader module={activeModule} />
           ) : (
             <div className="sd-overview-pane">
               <div className="sd-overview-badge">

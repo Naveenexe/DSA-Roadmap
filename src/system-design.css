@@ -530,3 +530,321 @@
     gap: 16px;
   }
 }
+
+/* =============================================================================
+   Milestone 2: Markdown Reader & Mermaid Diagrams
+   ============================================================================= */
+.sd-reader-card {
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.sd-article {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sd-article-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.sd-reader-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sd-markdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--text-color);
+  font-size: 0.96rem;
+  line-height: 1.68;
+  overflow-wrap: break-word;
+}
+
+.sd-markdown h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-color);
+  margin: 14px 0 2px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--glass-border);
+  letter-spacing: -0.01em;
+}
+
+.sd-markdown > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.sd-markdown h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin: 10px 0 2px 0;
+}
+
+.sd-markdown p {
+  margin: 0;
+}
+
+.sd-markdown ul,
+.sd-markdown ol {
+  margin: 0;
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sd-markdown li {
+  line-height: 1.6;
+}
+
+.sd-markdown strong {
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.sd-markdown blockquote {
+  margin: 4px 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--glass-surface);
+  border-radius: 0 var(--radius-input) var(--radius-input) 0;
+  color: var(--text-muted);
+}
+
+.sd-inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--progress-track);
+  color: var(--text-color);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.sd-code-block {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-inner);
+  padding: 14px 16px;
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 4px 0;
+}
+
+.sd-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-surface);
+}
+
+.sd-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.sd-table-wrap th,
+.sd-table-wrap td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.sd-table-wrap th {
+  font-weight: 700;
+  background: var(--progress-track);
+}
+
+.sd-table-wrap tr:last-child td {
+  border-bottom: none;
+}
+
+/* Mermaid Diagrams */
+.sd-diagram-card {
+  margin: 6px 0;
+  padding: 14px;
+  border-radius: var(--radius-inner);
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.sd-diagram-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 14px;
+}
+
+.sd-diagram-skeleton {
+  width: 100%;
+  height: 140px;
+}
+
+.sd-diagram-status-text {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.sd-diagram-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 14px;
+  border-radius: var(--radius-inner);
+  background: var(--revisit-bg);
+  color: var(--revisit-color);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.sd-diagram-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.sd-diagram-frame {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sd-diagram-frame svg {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  display: block;
+}
+
+.sd-diagram-zoom-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-end;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--progress-track);
+}
+
+/* Enlarged Diagram Modal (Portal to body) */
+.sd-diagram-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(10, 12, 30, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.sd-diagram-modal-card {
+  width: min(1040px, 96vw);
+  max-height: 90dvh;
+  background: var(--sheet-bg);
+  border: 1px solid var(--sheet-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+.sd-diagram-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sd-diagram-modal-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.sd-diagram-modal-close {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+}
+
+.sd-diagram-modal-body {
+  overflow: auto;
+  padding: 12px;
+  border-radius: var(--radius-inner);
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  max-height: 75dvh;
+}
+
+.sd-diagram-modal-body svg {
+  max-width: 100%;
+  height: auto !important;
+  min-width: min(680px, 100%);
+  display: block;
+}
+
+@media (max-width: 767.98px) {
+  .sd-diagram-modal-card {
+    width: 96vw;
+    padding: 14px;
+  }
+
+  .sd-diagram-modal-body svg {
+    min-width: 100%;
+  }
+}
