@@ -1,0 +1,295 @@
+{
+ "stages": [
+  {
+   "stage": 1,
+   "title": "Stage 1: Foundations of Scale",
+   "modules": [
+    {
+     "slug": "web-request",
+     "title": "How a Web Request Travels",
+     "status": "ready"
+    },
+    {
+     "slug": "latency-bottlenecks",
+     "title": "Latency and Bottlenecks",
+     "status": "ready"
+    },
+    {
+     "slug": "api-design",
+     "title": "API Design",
+     "status": "ready"
+    },
+    {
+     "slug": "load-balancers",
+     "title": "Load Balancers",
+     "status": "ready"
+    },
+    {
+     "slug": "caching-redis",
+     "title": "Caching and Redis",
+     "status": "ready"
+    },
+    {
+     "slug": "cdn",
+     "title": "Content Delivery Networks",
+     "status": "ready"
+    },
+    {
+     "slug": "sql-vs-nosql",
+     "title": "SQL vs NoSQL",
+     "status": "ready"
+    },
+    {
+     "slug": "indexing",
+     "title": "Database Indexing",
+     "status": "ready"
+    },
+    {
+     "slug": "replication",
+     "title": "Database Replication",
+     "status": "ready"
+    },
+    {
+     "slug": "sharding",
+     "title": "Sharding",
+     "status": "ready"
+    },
+    {
+     "slug": "consistent-hashing",
+     "title": "Consistent Hashing",
+     "status": "ready"
+    },
+    {
+     "slug": "estimation",
+     "title": "Back-of-the-Envelope Estimation",
+     "status": "ready"
+    }
+   ]
+  },
+  {
+   "stage": 2,
+   "title": "Stage 2: Distributed Systems",
+   "modules": [
+    {
+     "slug": "message-queues",
+     "title": "Message Queues and Kafka",
+     "status": "ready"
+    },
+    {
+     "slug": "distributed-caching",
+     "title": "Distributed Caching and Redis Cluster",
+     "status": "ready"
+    },
+    {
+     "slug": "cap-theorem",
+     "title": "CAP Theorem",
+     "status": "ready"
+    },
+    {
+     "slug": "consistency-models",
+     "title": "Consistency Models",
+     "status": "ready"
+    },
+    {
+     "slug": "idempotency-delivery",
+     "title": "Delivery Guarantees and Idempotent Consumers",
+     "status": "ready"
+    },
+    {
+     "slug": "distributed-transactions",
+     "title": "Distributed Transactions and Saga",
+     "status": "ready"
+    },
+    {
+     "slug": "consensus",
+     "title": "Leader Election and Consensus",
+     "status": "ready"
+    },
+    {
+     "slug": "id-generation",
+     "title": "Unique ID Generation",
+     "status": "ready"
+    },
+    {
+     "slug": "object-storage",
+     "title": "Object Storage",
+     "status": "ready"
+    },
+    {
+     "slug": "realtime",
+     "title": "WebSockets, SSE and Polling",
+     "status": "ready"
+    }
+   ]
+  },
+  {
+   "stage": 3,
+   "title": "Stage 3: Microservices",
+   "modules": [
+    {
+     "slug": "monolith-microservices",
+     "title": "Monolith vs Microservices",
+     "status": "ready"
+    },
+    {
+     "slug": "service-discovery",
+     "title": "Service Discovery",
+     "status": "ready"
+    },
+    {
+     "slug": "api-gateway",
+     "title": "API Gateway",
+     "status": "ready"
+    },
+    {
+     "slug": "service-communication",
+     "title": "Service Communication and Feign Client",
+     "status": "ready"
+    },
+    {
+     "slug": "config-server",
+     "title": "Config Server",
+     "status": "ready"
+    }
+   ]
+  },
+  {
+   "stage": 4,
+   "title": "Stage 4: Reliability and Security",
+   "modules": [
+    {
+     "slug": "timeouts-retries",
+     "title": "Timeouts and Retries",
+     "status": "ready"
+    },
+    {
+     "slug": "circuit-breakers",
+     "title": "Circuit Breakers",
+     "status": "ready"
+    },
+    {
+     "slug": "logging",
+     "title": "Logging",
+     "status": "ready"
+    },
+    {
+     "slug": "monitoring",
+     "title": "Monitoring and Alerting",
+     "status": "ready"
+    },
+    {
+     "slug": "tracing",
+     "title": "Distributed Tracing",
+     "status": "ready"
+    },
+    {
+     "slug": "security-basics",
+     "title": "Security at Scale",
+     "status": "ready"
+    }
+   ]
+  },
+  {
+   "stage": 5,
+   "title": "Stage 5: Case Studies",
+   "modules": [
+    {
+     "slug": "url-shortener",
+     "title": "URL Shortener",
+     "status": "ready"
+    },
+    {
+     "slug": "rate-limiter",
+     "title": "Rate Limiter",
+     "status": "ready"
+    },
+    {
+     "slug": "pastebin",
+     "title": "Pastebin",
+     "status": "ready"
+    },
+    {
+     "slug": "notification-service",
+     "title": "Notification Service",
+     "status": "ready"
+    },
+    {
+     "slug": "whatsapp",
+     "title": "WhatsApp",
+     "status": "ready"
+    },
+    {
+     "slug": "instagram-feed",
+     "title": "Instagram Feed",
+     "status": "ready"
+    },
+    {
+     "slug": "youtube",
+     "title": "YouTube",
+     "status": "ready"
+    },
+    {
+     "slug": "uber",
+     "title": "Uber",
+     "status": "ready"
+    },
+    {
+     "slug": "zomato",
+     "title": "Zomato",
+     "status": "ready"
+    },
+    {
+     "slug": "netflix",
+     "title": "Netflix",
+     "status": "ready"
+    },
+    {
+     "slug": "amazon",
+     "title": "Amazon",
+     "status": "ready"
+    },
+    {
+     "slug": "google-drive",
+     "title": "Google Drive",
+     "status": "ready"
+    },
+    {
+     "slug": "distributed-cache",
+     "title": "Distributed Cache",
+     "status": "ready"
+    }
+   ]
+  },
+  {
+   "stage": 6,
+   "title": "Stage 6: Deployment and Cloud",
+   "modules": [
+    {
+     "slug": "docker",
+     "title": "Docker",
+     "status": "ready"
+    },
+    {
+     "slug": "docker-compose",
+     "title": "Docker Compose",
+     "status": "ready"
+    },
+    {
+     "slug": "aws-basics",
+     "title": "AWS Basics",
+     "status": "ready"
+    },
+    {
+     "slug": "kubernetes",
+     "title": "Kubernetes",
+     "status": "ready"
+    },
+    {
+     "slug": "ci-cd",
+     "title": "CI/CD",
+     "status": "ready"
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { FEATURES } from '../config/features';
 import { 
   Target, 
   ClipboardCheck, 
@@ -15,6 +16,7 @@ import ActivityCard from '../components/ActivityCard';
 import NeedsAttentionCard from '../components/NeedsAttentionCard';
 import ChaptersProgressionCard from '../components/ChaptersProgressionCard';
 import InterviewHomeCard from '../components/InterviewHomeCard';
+import SystemDesignHomeCard from '../components/system-design/SystemDesignHomeCard';
 
 export default function Dashboard({ onOpenAuth }) {
   const { 
@@ -364,6 +366,9 @@ export default function Dashboard({ onOpenAuth }) {
           </div>
         </div>
       </div>
+
+      {/* System Design Entry Card (SRS 4.1 Section 2, behind systemDesign flag) */}
+      {FEATURES.systemDesign && <SystemDesignHomeCard />}
 
       {/* Mobile/Tablet Interview Plan / Company Prep Card (Order 5 on phone) */}
       <div className="home-mid-interview-card-wrap">

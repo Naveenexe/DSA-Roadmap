@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useApp } from './context/AppContext';
+import { FEATURES } from './config/features';
 import Navbar from './components/Navbar';
 import MobileNav from './components/MobileNav';
 import AuthView from './components/AuthView';
@@ -14,6 +15,8 @@ import CompanyDetail from './pages/CompanyDetail';
 import Stats from './pages/Stats';
 import Notes from './pages/Notes';
 import { AlertCircle, CheckCircle, Info } from 'lucide-react';
+
+const SystemDesign = lazy(() => import('./pages/SystemDesign'));
 
 export default function App() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -49,6 +52,26 @@ export default function App() {
           <Route path="/companies/:slug" element={<CompanyDetail />} />
           <Route path="/stats" element={<Stats />} />
           <Route path="/notes" element={<Notes />} />
+          {FEATURES.systemDesign && (
+            <>
+              <Route
+                path="/system-design"
+                element={
+                  <Suspense fallback={<div className="glass-card skeleton" style={{ height: '420px', borderRadius: 'var(--radius-card)' }} />}>
+                    <SystemDesign />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/system-design/:slug"
+                element={
+                  <Suspense fallback={<div className="glass-card skeleton" style={{ height: '420px', borderRadius: 'var(--radius-card)' }} />}>
+                    <SystemDesign />
+                  </Suspense>
+                }
+              />
+            </>
+          )}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

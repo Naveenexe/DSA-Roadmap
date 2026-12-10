@@ -8,6 +8,7 @@ export const FEATURES = {
   timerStats: true,
   interviewPlan: true,
   activityV2: true,
+  systemDesign: true,
 };
 
 export default FEATURES;
